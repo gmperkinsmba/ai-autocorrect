@@ -21,3 +21,7 @@ Selected or pasted text goes only to a user-configured loopback OpenAI-compatibl
 ## Surface limits
 
 Accessibility support differs across apps. Secure, password, credential-labeled, unknown, excluded, URL, and code contexts are skipped. AI Autocorrect is a native Mac menu bar app. There is no browser or server mode. The owner-only settings file lives at `~/Library/Application Support/AI Autocorrect/settings.json`. It stores preferences and user dictionary entries, not typed text, selections, model output, or logs.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.

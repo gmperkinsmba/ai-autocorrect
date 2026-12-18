@@ -13,7 +13,7 @@ python3 build_app.py
 python3 install_app.py
 ```
 
-Open **AI Autocorrect** from Finder or add it to the Dock. The app runs in the menu bar. Choose **Quit AI Autocorrect** to close it. The build is ad-hoc signed and is not notarized. If macOS blocks the first launch, Control-click the app, choose **Open**, and confirm.
+Open **AI Autocorrect** from Finder or add it to the Dock. The app runs in the menu bar. Choose **Quit AI Autocorrect** to close it. The build is ad-hoc signed by default and is not notarized. If macOS blocks the first launch, Control-click the app, choose **Open**, and confirm.
 
 To uninstall, move `~/Applications/AI Autocorrect.app` to the Trash. Your settings are in `~/Library/Application Support/AI Autocorrect/settings.json`. Remove that folder only if you also want to remove your local word list and preferences.
 
@@ -61,3 +61,7 @@ The app has no browser mode or manual server launch path.
 ## License
 
 MIT. See `LICENSE`.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.ai-autocorrect`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.

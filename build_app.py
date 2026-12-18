@@ -62,7 +62,10 @@ def main() -> int:
     }
     with (contents / "Info.plist").open("wb") as file:
         plistlib.dump(info, file, sort_keys=True)
-    run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", str(app))
+    from sign_local_app import sign_local_app
+
+    if not sign_local_app(app, PRODUCT_ID):
+        run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", str(app))
     print(f"Built {app}")
     return 0
 
